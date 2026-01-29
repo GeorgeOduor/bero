@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bero Ngima CBO | Empowering Communities in Homa Bay County, Kenya</title>
+    <meta name="description" content="Dedicated Children's Based Organization empowering orphans, teenage mothers, and child-headed families through skills training, education support, and sustainable livelihoods in Obaria Beach, Kenya.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0A4D68;
+            --primary-teal: #088395;
+            --accent-orange: #FF6B35;
+            --accent-gold: #F4B942;
+            --neutral-light: #F8F9FA;
+            --neutral-gray: #6C757D;
+            --neutral-dark: #212529;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--neutral-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .top-bar i {
+            margin-right: 0.5rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary-blue) !important;
+        }
+
+        .navbar-brand .highlight {
+            color: var(--accent-orange);
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--neutral-dark) !important;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem !important;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 80%;
+        }
+
+        .btn-donate-nav {
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            border: 2px solid var(--accent-orange);
+            transition: all 0.3s ease;
+        }
+
+        .btn-donate-nav:hover {
+            background: transparent;
+            color: var(--accent-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-teal) 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,100 Q300,50 600,100 T1200,100 L1200,600 L0,600 Z" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat center bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2rem;
+            max-width: 650px;
+        }
+
+        .hero-buttons .btn {
+            margin: 0.5rem;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom {
+            background: var(--accent-orange);
+            color: white;
+            border: 2px solid var(--accent-orange);
+        }
+
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary-custom:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 3rem 0;
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.08);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-teal);
+            font-family: 'Playfair Display', serif;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--neutral-gray);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(8, 131, 149, 0.1);
+            color: var(--primary-teal);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--neutral-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--neutral-light);
+        }
+
+        .about-img-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+        }
+
+        .about-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-content p {
+            color: var(--neutral-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-list li {
+            padding: 0.75rem 0;
+            color: var(--neutral-dark);
+            font-weight: 500;
+        }
+
+        .about-list li i {
+            color: var(--accent-orange);
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        /* Programs Grid */
+        .programs-section {
+            background: white;
+        }
+
+        .program-card {
+            background: white;
+            border: 1px solid #E9ECEF;
+            border-radius: 10px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent-orange);
+            transition: height 0.3s ease;
+        }
+
+        .program-card:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .program-card:hover::before {
+            height: 100%;
+        }
+
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .program-card h4 {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .program-card p {
+            color: var(--neutral-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .program-features li {
+            padding: 0.4rem 0;
+            color: var(--neutral-gray);
+            font-size: 0.95rem;
+        }
+
+        .program-features li::before {
+            content: '✓';
+            color: var(--accent-orange);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-teal) 100%);
+            color: white;
+        }
+
+        .impact-section .section-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .impact-section .section-title {
+            color: white;
+        }
+
+        .impact-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .impact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .impact-quote {
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .impact-quote::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--accent-orange);
+            line-height: 0;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-author {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .impact-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            margin-right: 1rem;
+        }
+
+        .impact-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-role {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--neutral-light);
+            padding: 5rem 0;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #FF8C5A 100%);
+            border-radius: 15px;
+            padding: 4rem 3rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons .btn {
+            margin: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-light-custom {
+            background: white;
+            color: var(--accent-orange);
+            border: 2px solid white;
+        }
+
+        .btn-light-custom:hover {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-outline-light-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--accent-orange);
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background: white;
+            padding: 4rem 0;
+        }
+
+        .partners-section h5 {
+            text-align: center;
+            color: var(--neutral-gray);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .partner-logo {
+            width: 150px;
+            height: 80px;
+            background: var(--neutral-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--neutral-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--neutral-light);
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .contact-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-card a {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-orange);
+        }
+
+        .contact-card p {
+            color: var(--neutral-gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .highlight {
+            color: var(--accent-orange);
+        }
+
+        .footer-about {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent-orange);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Stories Marquee */
+        .stories-marquee-section {
+            background: white;
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 40s linear infinite;
+            width: fit-content;
+        }
+
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .story-item {
+            flex: 0 0 400px;
+            margin: 0 1rem;
+            background: var(--neutral-light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .story-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-item-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+        }
+
+        .story-item-content {
+            padding: 1.5rem;
+        }
+
+        .story-item-title {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .story-item-text {
+            color: var(--neutral-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .story-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--neutral-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Publications Section */
+        .publications-section {
+            background: var(--neutral-light);
+        }
+
+        .publication-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .publication-card:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .publication-icon {
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .publication-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .publication-content {
+            padding: 2rem;
+        }
+
+        .publication-type {
+            display: inline-block;
+            background: rgba(8, 131, 149, 0.1);
+            color: var(--primary-teal);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .publication-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .publication-desc {
+            color: var(--neutral-gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .publication-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #E9ECEF;
+        }
+
+        .publication-date {
+            color: var(--neutral-gray);
+            font-size: 0.85rem;
+        }
+
+        .btn-download {
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-download:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Media Section */
+        .media-section {
+            background: white;
+        }
+
+        .media-card {
+            background: white;
+            border: 1px solid #E9ECEF;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .media-card:hover {
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .media-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+            overflow: hidden;
+        }
+
+        .media-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .media-card:hover .media-play-btn {
+            background: var(--accent-orange);
+            color: white;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .media-content {
+            padding: 1.5rem;
+        }
+
+        .media-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent-orange);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .media-title {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .media-desc {
+            color: var(--neutral-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .media-date {
+            color: var(--neutral-gray);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-teal) 0%, var(--primary-blue) 100%);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn {
+            width: 65px;
+            height: 65px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                height: auto;
+                min-height: 500px;
+                padding: 4rem 0;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .about-img {
+                height: 350px;
+            }
+
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="tel:+254705931690"><i class="bi bi-telephone-fill"></i>+254 705 931 690</a>
+                    <a href="mailto:berongimacbo@gmail.com"><i class="bi bi-envelope-fill"></i>berongimacbo@gmail.com</a>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                BERO <span class="highlight">NGIMA</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#media">Media</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-2"><a href="#donate" class="btn btn-donate-nav">Donate Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content">
+                    <div class="hero-badge animate-fade">Community-Based Organization</div>
+                    <h1 class="animate-fade">Transforming Lives Through Sustainable Empowerment</h1>
+                    <p class="animate-fade">Empowering orphans, teenage mothers, and child-headed families in Obaria Beach with skills training, education support, and sustainable livelihoods. Together, we build resilient communities.</p>
+                    <div class="hero-buttons animate-fade">
+                        <a href="#donate" class="btn btn-primary-custom">Support Our Work</a>
+                        <a href="#programs" class="btn btn-secondary-custom">Our Programs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="900">0</span>
+                        <div class="stat-label">Households Reached</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="4000">0</span>
+                        <div class="stat-label">Community Members</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="250">0</span>
+                        <div class="stat-label">Beneficiaries Trained</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100">0</span>
+                        <div class="stat-label">Businesses Launched</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-img-wrapper">
+                        <div class="about-img"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <div class="section-badge">About Us</div>
+                        <h3>Improving Lives at Community Level</h3>
+                        <p>Founded in January 2022, <strong>Bero Ngima</strong> (meaning "improving lives" in the Luo dialect) is a Community-Based Organization established by young professionals committed to addressing the challenges facing fisher-folk communities around Lake Victoria's Kavirondo Gulf.</p>
+                        <p>Based in Obaria Beach, Kendu Bay, Homa Bay County, we serve a vibrant lakeside community of approximately 900 households with over 4,000 residents, focusing on vulnerable groups including orphans, teenage mothers, and child-headed families.</p>
+                        <ul class="about-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Registered Community-Based Organization</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Youth-led and community-driven approach</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Focus on sustainable livelihood solutions</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Holistic empowerment programs</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Strong community partnerships</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">What We Do</div>
+                <h2 class="section-title">Our Programs</h2>
+                <p class="section-subtitle">Comprehensive, integrated interventions designed to break cycles of poverty and build sustainable livelihoods</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h4>Skills Development</h4>
+                        <p>Equipping beneficiaries with market-relevant vocational, digital, and entrepreneurial skills for economic independence.</p>
+                        <ul class="program-features">
+                            <li>Vocational training (tailoring, hairdressing, carpentry)</li>
+                            <li>Digital skills and ICT training</li>
+                            <li>Business management training</li>
+                            <li>Financial literacy education</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h4>Income Generation</h4>
+                        <p>Supporting viable income-generating activities through startup capital, tools, and market linkages.</p>
+                        <ul class="program-features">
+                            <li>Startup kits and equipment</li>
+                            <li>Group enterprises and cooperatives</li>
+                            <li>Agribusiness initiatives</li>
+                            <li>Market linkage support</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h4>Education Support</h4>
+                        <p>Ensuring vulnerable children and youth access quality education and vocational training opportunities.</p>
+                        <ul class="program-features">
+                            <li>School fees and materials support</li>
+                            <li>Re-entry programs for teenage mothers</li>
+                            <li>Vocational training scholarships</li>
+                            <li>Career guidance and mentorship</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                        <h4>Psychosocial Support</h4>
+                        <p>Building resilience and well-being through counseling, life skills training, and peer support.</p>
+                        <ul class="program-features">
+                            <li>Individual and group counseling</li>
+                            <li>Peer support groups</li>
+                            <li>Life skills training</li>
+                            <li>Child protection awareness</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-hospital"></i>
+                        </div>
+                        <h4>Health Linkages</h4>
+                        <p>Connecting beneficiaries to essential health services and promoting overall family wellbeing.</p>
+                        <ul class="program-features">
+                            <li>Reproductive health services</li>
+                            <li>Maternal health support</li>
+                            <li>Nutrition education</li>
+                            <li>Government program referrals</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4>Community Protection</h4>
+                        <p>Strengthening community-based protection systems and support networks for vulnerable families.</p>
+                        <ul class="program-features">
+                            <li>Community facilitator training</li>
+                            <li>Protection mechanism development</li>
+                            <li>Legal aid awareness</li>
+                            <li>Family support systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="impact-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Success Stories</div>
+                <h2 class="section-title">Stories of Transformation</h2>
+                <p class="section-subtitle">Real people, real change. See how our programs are transforming lives in Obaria Beach.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="impact-card">
+                        <p class="impact-quote">After losing my parents, I thought my dreams were over. Bero Ngima gave me tailoring skills and a sewing machine. Today, I run my own business and support my three siblings through school.</p>
+                        <div class="impact-author">
+                            <div class="impact-avatar"></div>
+                            <div>
+                                <div class="impact-name">Grace M., 19</div>
+                                <div class="impact-role">Tailoring Business Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="impact-card">
+                        <p class="impact-quote">As a teenage mother, I dropped out of school and felt hopeless. Through the re-entry program and psychosocial support, I returned to school. Now I'm studying to become a nurse and my daughter has a bright future.</p>
+                        <div class="impact-author">
+                            <div class="impact-avatar"></div>
+                            <div>
+                                <div class="impact-name">Mary O., 17</div>
+                                <div class="impact-role">Student & Program Beneficiary</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="impact-card">
+                        <p class="impact-quote">I learned carpentry and business skills here. With the startup kit, I opened a furniture workshop. I now employ two others from our community and our household income has tripled!</p>
+                        <div class="impact-author">
+                            <div class="impact-avatar"></div>
+                            <div>
+                                <div class="impact-name">David K., 22</div>
+                                <div class="impact-role">Carpentry Workshop Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories From Our Community - Marquee -->
+    <section class="stories-marquee-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Community Voices</div>
+                <h2 class="section-title">Stories From Our Community</h2>
+                <p class="section-subtitle">Daily glimpses into the lives we're transforming in Obaria Beach</p>
+            </div>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <!-- First set of stories -->
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">First Harvest Success</h5>
+                        <p class="story-item-text">Our agribusiness training group celebrated their first mushroom harvest today. 15 families now have a sustainable income source!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 25, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Back to School</h5>
+                        <p class="story-item-text">Sarah returned to school after 2 years. Her baby is cared for by family while she pursues her education dream. Re-entry programs work!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 22, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">New Salon Opens</h5>
+                        <p class="story-item-text">Patricia cut the ribbon on her new hair salon today! From training to business owner in 8 months. The community is so proud!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 20, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Carpentry Workshop Graduation</h5>
+                        <p class="story-item-text">12 young men graduated from our carpentry program today. Each received a complete toolkit to start their journey as skilled artisans.</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 18, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Poultry Farming Success</h5>
+                        <p class="story-item-text">The women's cooperative sold 200 chickens this month! Their poultry project is thriving and expanding to neighboring communities.</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 15, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Digital Skills Training</h5>
+                        <p class="story-item-text">Our ICT center launched! 30 youth learning computer basics, digital marketing, and online work opportunities. The future is digital!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 12, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Duplicate set for seamless loop -->
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">First Harvest Success</h5>
+                        <p class="story-item-text">Our agribusiness training group celebrated their first mushroom harvest today. 15 families now have a sustainable income source!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 25, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Back to School</h5>
+                        <p class="story-item-text">Sarah returned to school after 2 years. Her baby is cared for by family while she pursues her education dream. Re-entry programs work!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 22, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">New Salon Opens</h5>
+                        <p class="story-item-text">Patricia cut the ribbon on her new hair salon today! From training to business owner in 8 months. The community is so proud!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 20, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Carpentry Workshop Graduation</h5>
+                        <p class="story-item-text">12 young men graduated from our carpentry program today. Each received a complete toolkit to start their journey as skilled artisans.</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 18, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Poultry Farming Success</h5>
+                        <p class="story-item-text">The women's cooperative sold 200 chickens this month! Their poultry project is thriving and expanding to neighboring communities.</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 15, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-item-image"></div>
+                    <div class="story-item-content">
+                        <h5 class="story-item-title">Digital Skills Training</h5>
+                        <p class="story-item-text">Our ICT center launched! 30 youth learning computer basics, digital marketing, and online work opportunities. The future is digital!</p>
+                        <div class="story-item-meta">
+                            <i class="bi bi-calendar3"></i>
+                            <span>January 12, 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications & Reports Section -->
+    <section id="publications" class="publications-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Resources</div>
+                <h2 class="section-title">Publications & Reports</h2>
+                <p class="section-subtitle">Transparency and accountability through comprehensive documentation of our work and impact</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Annual Report</span>
+                            <h4 class="publication-title">2025 Annual Impact Report</h4>
+                            <p class="publication-desc">Comprehensive overview of our programs, beneficiaries served, financial statements, and impact metrics from the past year.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> January 2026</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Impact Study</span>
+                            <h4 class="publication-title">Skills Training Impact Assessment</h4>
+                            <p class="publication-desc">Detailed analysis of vocational training outcomes, employment rates, and income generation among program graduates.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> December 2025</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-clipboard-data"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Program Guide</span>
+                            <h4 class="publication-title">Socio-Economic Empowerment Proposal</h4>
+                            <p class="publication-desc">Complete program framework, objectives, beneficiary criteria, implementation strategy, and budget breakdown.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> January 2026</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Financial Report</span>
+                            <h4 class="publication-title">Q4 2025 Financial Statement</h4>
+                            <p class="publication-desc">Transparent breakdown of revenue, expenditure, program costs, and allocation of donor funds with audited statements.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> January 2026</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Case Studies</span>
+                            <h4 class="publication-title">Success Stories Collection</h4>
+                            <p class="publication-desc">In-depth profiles of beneficiaries who have transformed their lives through our programs, with photos and testimonials.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> November 2025</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="publication-card">
+                        <div class="publication-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <div class="publication-content">
+                            <span class="publication-type">Research Paper</span>
+                            <h4 class="publication-title">Community Needs Assessment 2024</h4>
+                            <p class="publication-desc">Research findings on socio-economic challenges in Obaria Beach, informing our program design and intervention strategies.</p>
+                            <div class="publication-meta">
+                                <span class="publication-date"><i class="bi bi-calendar3"></i> March 2024</span>
+                                <a href="#" class="btn-download">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="media-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Media Center</div>
+                <h2 class="section-title">Media & Press</h2>
+                <p class="section-subtitle">Explore our video stories, photo galleries, and media coverage</p>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="mb-5">
+                <h4 class="mb-4" style="color: var(--primary-blue); font-size: 1.5rem;">Featured Videos</h4>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail">
+                                <div class="media-play-btn">
+                                    <i class="bi bi-play-fill"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-camera-video"></i> Video
+                                </span>
+                                <h5 class="media-title">From Despair to Hope: Grace's Journey</h5>
+                                <p class="media-desc">Follow Grace's inspiring transformation from orphan to successful entrepreneur through our tailoring program.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>January 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail">
+                                <div class="media-play-btn">
+                                    <i class="bi bi-play-fill"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-camera-video"></i> Video
+                                </span>
+                                <h5 class="media-title">Day in the Life at Obaria Beach</h5>
+                                <p class="media-desc">Documentary exploring the vibrant community of Obaria Beach and the challenges our beneficiaries face daily.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>December 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail">
+                                <div class="media-play-btn">
+                                    <i class="bi bi-play-fill"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-camera-video"></i> Video
+                                </span>
+                                <h5 class="media-title">Skills Training Graduation Ceremony</h5>
+                                <p class="media-desc">Celebrating the achievement of 45 graduates from our vocational training programs in carpentry and hairdressing.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>November 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Gallery -->
+            <div class="mb-5">
+                <h4 class="mb-4" style="color: var(--primary-blue); font-size: 1.5rem;">Photo Gallery</h4>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Tailoring workshop in action</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Teenage mothers returning to school</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Community gathering at Obaria Beach</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Carpentry training session</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Women's poultry cooperative</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Digital skills computer lab</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Psychosocial support group session</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-image"></div>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">Graduation day celebrations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Press Coverage -->
+            <div>
+                <h4 class="mb-4" style="color: var(--primary-blue); font-size: 1.5rem;">Press Coverage</h4>
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail" style="height: 150px; background: linear-gradient(135deg, #FF6B35 0%, #F4B942 100%);">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; color: white;">
+                                    <i class="bi bi-newspaper"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-newspaper"></i> Press
+                                </span>
+                                <h5 class="media-title">The Standard: Youth-Led Initiative Transforms Lakeside Community</h5>
+                                <p class="media-desc">Feature article highlighting Bero Ngima's innovative approach to community empowerment in Homa Bay County.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>December 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail" style="height: 150px; background: linear-gradient(135deg, #0A4D68 0%, #088395 100%);">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; color: white;">
+                                    <i class="bi bi-mic"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-mic"></i> Radio
+                                </span>
+                                <h5 class="media-title">Radio Interview: Empowering Teenage Mothers</h5>
+                                <p class="media-desc">Director Joel Odero discusses the re-entry program and its impact on teenage mothers in Obaria Beach community.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>November 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="media-card">
+                            <div class="media-thumbnail" style="height: 150px; background: linear-gradient(135deg, #2C5F2D 0%, #4A7C4E 100%);">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; color: white;">
+                                    <i class="bi bi-award"></i>
+                                </div>
+                            </div>
+                            <div class="media-content">
+                                <span class="media-type">
+                                    <i class="bi bi-award"></i> Recognition
+                                </span>
+                                <h5 class="media-title">County Government Partnership Award</h5>
+                                <p class="media-desc">Bero Ngima recognized by Homa Bay County for outstanding contribution to youth empowerment and skills development.</p>
+                                <div class="media-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    <span>October 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="donate" class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Make a Lasting Impact Today</h2>
+                <p>Your support empowers vulnerable families to break the cycle of poverty and build sustainable livelihoods. Every contribution transforms lives in Obaria Beach.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-light-custom">Donate Now</a>
+                    <a href="#contact" class="btn btn-outline-light-custom">Partner With Us</a>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-3">
+                        <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">$50</h3>
+                        <p style="margin-bottom: 0;">Provides startup kit for one beneficiary</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">$200</h3>
+                        <p style="margin-bottom: 0;">Funds vocational training for one person</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h3 style="font-size: 2.5rem; margin-bottom: 0.5rem;">$500</h3>
+                        <p style="margin-bottom: 0;">Supports education for one year</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <p style="font-size: 0.95rem; margin-bottom: 0.5rem;"><strong>M-Pesa:</strong> +254 705 931 690</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">International: PayPal & Bank Transfer Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h5>Trusted by Partners & Stakeholders</h5>
+            <div class="partner-logos">
+                <div class="partner-logo">Government Partners</div>
+                <div class="partner-logo">NGO Collaborators</div>
+                <div class="partner-logo">Training Institutions</div>
+                <div class="partner-logo">Community Leaders</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Get In Touch</div>
+                <h2 class="section-title">Contact Us</h2>
+                <p class="section-subtitle">Have questions? Want to volunteer or partner with us? We'd love to hear from you.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <h4>Visit Us</h4>
+                        <a href="#">Obaria Beach, Kendu Bay<br>P.O. Box 210 – 40301<br>Homa Bay County, Kenya</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <a href="tel:+254705931690">+254 705 931 690</a>
+                        <p>WhatsApp Available</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <a href="mailto:berongimacbo@gmail.com">berongimacbo@gmail.com</a>
+                        <p>We respond within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">BERO <span class="highlight">NGIMA</span></div>
+                    <p class="footer-about">A Community-Based Organization dedicated to improving lives through socio-economic interventions in Obaria Beach, Homa Bay County, Kenya.</p>
+                    <p class="footer-about"><em>"Together We Can!"</em></p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#publications">Publications</a></li>
+                        <li><a href="#media">Media</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Get Involved</h5>
+                    <ul class="footer-links">
+                        <li><a href="#donate">Donate</a></li>
+                        <li><a href="#contact">Volunteer</a></li>
+                        <li><a href="#contact">Partner With Us</a></li>
+                        <li><a href="#contact">Internships</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Annual Reports</a></li>
+                        <li><a href="#">Financial Transparency</a></li>
+                        <li><a href="#">Program Guidelines</a></li>
+                        <li><a href="#">Media Kit</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Bero Ngima CBO. All Rights Reserved. | Registered Community-Based Organization in Kenya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/254705931690" target="_blank" class="whatsapp-btn">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar active state
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        let animated = false;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current) + '+';
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + '+';
+                    }
+                };
+                updateCounter();
+            });
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animated) {
+                    animateCounters();
+                    animated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsBar = document.querySelector('.stats-bar');
+        if (statsBar) statsObserver.observe(statsBar);
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 15px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
